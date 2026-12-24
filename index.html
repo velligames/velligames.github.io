@@ -5,60 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velli Games</title>
 <meta name="description" content="Velli Games – bağımsız mobil oyun geliştiricisi. Independent mobile game developer.">
-<link rel="icon" href="ekonomibakani/ikon.png">
+<meta name="theme-color" content="#c6f432">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-  :root { --mor:#1E1240; --mor2:#2C1B5E; --altin:#F2B33D; }
+  :root { --lime:#c6f432; --koyu:#12111a; --yuzey:#1d1b29; --cizgi:#322f43; --soluk:#b9b6c9; }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:#fff;
-         background:linear-gradient(160deg,var(--mor),var(--mor2)); display:flex; flex-direction:column; align-items:center; }
-  header { text-align:center; padding:48px 20px 10px; }
-  header h1 { margin:0; font-size:2.2rem; letter-spacing:1px; }
-  header h1 span { color:var(--altin); }
-  header p { margin:8px 0 0; opacity:.8; }
-  .kart { background:#fff; color:#1F1F29; border-radius:18px; padding:24px; margin:30px 18px; max-width:460px; width:calc(100% - 36px);
-          box-shadow:0 10px 30px rgba(0,0,0,.35); text-align:center; }
-  .kart img { width:96px; height:96px; border-radius:22px; box-shadow:0 4px 12px rgba(0,0,0,.25); }
-  .kart h2 { margin:14px 0 2px; color:var(--mor); font-size:1.35rem; }
-  .kart .alt { margin:0 0 12px; color:#5C5C6E; font-size:.95rem; }
+         background:var(--koyu); display:flex; flex-direction:column; align-items:center; }
+  header { width:100%; background:var(--lime); color:var(--koyu); text-align:center; padding:40px 20px 34px; }
+  .logo { width:120px; height:120px; display:block; margin:0 auto; overflow:visible; }
+  /* V çizilir, kare nokta yukarıdan düşüp seker; sonra ara sıra yeniden zıplar. */
+  .vharf { stroke-dasharray:100; animation:ciz .7s cubic-bezier(.6,0,.2,1) both; }
+  .nokta { transform-box:fill-box; transform-origin:50% 100%;
+           animation:dus .8s .6s both, zipla 3.2s 2.4s infinite; }
+  @keyframes ciz { from { stroke-dashoffset:100; opacity:0 } 1% { opacity:1 } to { stroke-dashoffset:0 } }
+  @keyframes dus {
+    0% { transform:translateY(-420px); opacity:0; animation-timing-function:cubic-bezier(.5,0,1,1) }
+    8% { opacity:1 }
+    55% { transform:translateY(0) scale(1.18,.82); animation-timing-function:cubic-bezier(0,0,.4,1) }
+    75% { transform:translateY(-70px) scale(.96,1.04); animation-timing-function:cubic-bezier(.6,0,1,1) }
+    92% { transform:translateY(0) scale(1.08,.92) }
+    100% { transform:none; opacity:1 } }
+  @keyframes zipla {
+    0%, 70%, 100% { transform:none }
+    74% { transform:scale(1.15,.85) }
+    83% { transform:translateY(-90px) scale(.94,1.06) }
+    92% { transform:scale(1.1,.9) } }
+  @media (prefers-reduced-motion: reduce) { .vharf, .nokta { animation:none; } }
+  header h1 { margin:6px 0 0; font-size:2.3rem; font-weight:900; letter-spacing:2px; }
+  header p { margin:8px 0 0; font-weight:600; }
+  main { width:100%; max-width:900px; padding:34px 18px 10px; display:grid; gap:22px;
+         grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .kart { background:var(--yuzey); border:1px solid var(--cizgi); border-radius:20px; padding:28px 22px;
+          display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .kart:hover { border-color:var(--lime); }
+  .kart img { width:96px; height:96px; border-radius:22px; }
+  .kart h2 { margin:16px 0 2px; font-size:1.3rem; }
+  .kart .alt { margin:0 0 12px; color:var(--lime); font-size:.95rem; font-weight:700; }
   .kart p { line-height:1.55; }
-  .butonlar { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
-  .butonlar a { text-decoration:none; font-weight:700; padding:10px 16px; border-radius:999px; font-size:.9rem; }
-  .birincil { background:var(--altin); color:var(--mor); }
-  .ikincil { background:#EFEAF9; color:var(--mor); }
-  footer { margin-top:auto; padding:20px; opacity:.75; font-size:.85rem; text-align:center; }
-  footer a { color:var(--altin); }
+  .kart em { color:var(--soluk); }
+  .butonlar { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:auto; padding-top:10px; }
+  .butonlar a { text-decoration:none; font-weight:700; padding:10px 16px; border-radius:10px; font-size:.9rem;
+                background:var(--lime); color:var(--koyu); }
+  footer { margin-top:auto; padding:30px 20px; color:var(--soluk); font-size:.85rem; text-align:center; }
+  footer a { color:var(--lime); }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>VELLI <span>GAMES</span></h1>
+  <svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true">
+    <path class="vharf" pathLength="100" d="M238.5 375 L512 801 L785.5 375" fill="none" stroke="#12111a" stroke-width="144" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect class="nokta" x="444" y="154" width="136" height="136" rx="26" fill="#12111a"/>
+  </svg>
+  <h1>VELLI GAMES</h1>
   <p>Bağımsız mobil oyun geliştiricisi · Independent mobile game developer</p>
 </header>
 
-<div class="kart">
-  <img src="ekonomibakani/ikon.png" alt="Ekonomi Bakanı">
-  <h2>Ekonomi Bakanı</h2>
-  <p class="alt">Finance Minister</p>
-  <p>Ülkenin ekonomisi senin elinde! Krizleri yönet, hazineyi koru, halkın güvenini kaybetme.<br>
-     <em>The economy is in your hands! Manage crises, protect the treasury, keep the public’s trust.</em></p>
-  <div class="butonlar">
-    <a class="birincil" href="ekonomibakani/privacy.html#tr">Gizlilik Politikası</a>
-    <a class="birincil" href="ekonomibakani/privacy.html#en">Privacy Policy</a>
+<main>
+  <div class="kart">
+    <img src="falso/ikon.png" alt="FALSO">
+    <h2>FALSO: Futbol Kariyer Oyunu</h2>
+    <p class="alt">SWERVE: Football Career Game</p>
+    <p>Parmağınla falso ver, takımını seç, kariyerini kur.<br>
+       <em>Curl the ball with your finger and build your football career.</em></p>
+    <div class="butonlar">
+      <a href="falso/privacy.html#tr">Gizlilik Politikası</a>
+      <a href="falso/privacy.html#en">Privacy Policy</a>
+    </div>
   </div>
-</div>
 
-<div class="kart">
-  <img src="falso/ikon.png" alt="FALSO">
-  <h2>FALSO: Futbol Kariyer Oyunu</h2>
-  <p class="alt">SWERVE: Football Career Game</p>
-  <p>Parmağınla falso ver, takımını seç, kariyerini kur.<br>
-     <em>Curl the ball with your finger and build your football career.</em></p>
-  <div class="butonlar">
-    <a class="birincil" href="falso/privacy.html#tr">Gizlilik Politikası</a>
-    <a class="birincil" href="falso/privacy.html#en">Privacy Policy</a>
+  <div class="kart">
+    <img src="ekonomibakani/ikon.png" alt="Ekonomi Bakanı">
+    <h2>Ekonomi Bakanı</h2>
+    <p class="alt">Finance Minister</p>
+    <p>Ülkenin ekonomisi senin elinde! Krizleri yönet, hazineyi koru, halkın güvenini kaybetme.<br>
+       <em>The economy is in your hands! Manage crises, protect the treasury, keep the public’s trust.</em></p>
+    <div class="butonlar">
+      <a href="ekonomibakani/privacy.html#tr">Gizlilik Politikası</a>
+      <a href="ekonomibakani/privacy.html#en">Privacy Policy</a>
+    </div>
   </div>
-</div>
+</main>
 
 <footer>
   İletişim / Contact: <a href="mailto:velligamesstudio@gmail.com">velligamesstudio@gmail.com</a><br>
